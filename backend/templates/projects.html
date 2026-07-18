@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<main class="container-fluid app-shell py-4">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Project Directory</p>
+            <h1>Projects</h1>
+            <p class="page-subtitle">Create workspaces, connect repositories, and track bug-fix progress.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'project_create' %}"><i class="bi bi-plus-lg"></i> Create Project</a>
+    </section>
+
+    <div class="project-grid">
+        {% for project in projects %}
+        <article class="project-card">
+            <div class="project-card-top">
+                <span class="summary-icon blue"><i class="bi bi-folder2-open"></i></span>
+                <span class="code-chip">{{ project.default_branch }}</span>
+            </div>
+            <h2>{{ project.name }}</h2>
+            <p>{{ project.description|default:'No description yet.' }}</p>
+            <div class="project-meta">
+                <span><i class="bi bi-bug"></i> {{ project.bugs.count }} bugs</span>
+                <span><i class="bi bi-list-check"></i> {{ project.features.count }} features</span>
+            </div>
+            <a class="btn btn-light w-100" href="{% url 'project_detail' project.pk %}">Open Workspace</a>
+        </article>
+        {% empty %}
+        <div class="panel">
+            <p class="empty-state mb-0">Create your first project to start the AI bug-fix flow.</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

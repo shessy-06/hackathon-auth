@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}{{ bug.title }}{% endblock %}
+
+{% block content %}
+<main class="container-fluid app-shell py-4">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow"><a href="{% url 'project_detail' bug.project.pk %}">{{ bug.project.name }}</a></p>
+            <h1>{{ bug.title }}</h1>
+            <p class="page-subtitle">Reported by {{ bug.reported_by|default:'QA' }} &middot; {{ bug.created_at }}</p>
+            <div class="button-row mt-2">
+                <span class="severity-badge severity-{{ bug.severity|lower }}">{{ bug.get_severity_display }}</span>
+                <span class="status-chip">{{ bug.get_status_display }}</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <form method="post" action="{% url 'update_bug_status' bug.pk 'VERIFIED' %}">{% csrf_token %}<button class="btn btn-outline-success btn-sm"><i class="bi bi-check2-circle"></i> Verify</button></form>
+            <form method="post" action="{% url 'update_bug_status' bug.pk 'OPEN' %}">{% csrf_token %}<button class="btn btn-outline-warning btn-sm"><i class="bi bi-arrow-counterclockwise"></i> Reopen</button></form>
+            <form method="post" action="{% url 'update_bug_status' bug.pk 'CLOSED' %}">{% csrf_token %}<button class="btn btn-outline-dark btn-sm"><i class="bi bi-archive"></i> Close</button></form>
+        </div>
+    </section>
+
+    <div class="bug-layout">
+        <section class="panel">
+            <div class="panel-header"><div><h2>Bug Information</h2><p>QA report and reproduction details</p></div></div>
+            <div class="field-stack">
+                <div><span>Description</span><p>{{ bug.description }}</p></div>
+                <div><span>Steps</span><p>{{ bug.steps|linebreaksbr }}</p></div>
+                <div><span>Expected Result</span><p>{{ bug.expected_result }}</p></div>
+                <div><span>Actual Result</span><p>{{ bug.actual_result }}</p></div>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <div class="panel-header"><div><h2>Evidence</h2><p>Screenshots and logs</p></div></div>
+            <div class="stack-list">
+                {% if bug.screenshot %}
+                <a class="stack-item" href="{{ bug.screenshot.url }}"><i class="bi bi-image text-primary"></i><span><strong>Screenshot</strong><small>Open uploaded image</small></span></a>
+                {% endif %}
+                {% if bug.log_file %}
+                <a class="stack-item" href="{{ bug.log_file.url }}"><i class="bi bi-filetype-log text-primary"></i><span><strong>Log file</strong><small>Open uploaded log</small></span></a>
+                {% endif %}
+                {% if not bug.screenshot and not bug.log_file %}<p class="empty-state mb-0">No attachments.</p>{% endif %}
+            </div>
+        </aside>
+    </div>
+
+    <section class="flow-panels">
+        <article class="panel flow-panel">
+            <div class="step-label">Step 1</div>
+            <div class="panel-header">
+                <div><h2>AI Analysis</h2><p>Root cause, files, confidence, and explanation</p></div>
+                <form method="post" action="{% url 'analyze_bug' bug.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm"><i class="bi bi-search"></i> Analyze Bug</button></form>
+            </div>
+            {% if bug.analysis %}
+            <div class="analysis-grid">
+                <div><span>Confidence</span><strong>{{ bug.analysis.confidence }}%</strong></div>
+                <div><span>Root Cause</span><p>{{ bug.analysis.root_cause }}</p></div>
+            </div>
+            <h3>Files Involved</h3>
+            <pre>{{ bug.analysis.files_involved }}</pre>
+            <h3>Explanation</h3>
+            <pre>{{ bug.analysis.explanation }}</pre>
+            {% else %}
+            <p class="empty-state mb-0">Run analysis manually when QA is ready.</p>
+            {% endif %}
+        </article>
+
+        <article class="panel flow-panel">
+            <div class="step-label">Step 2</div>
+            <div class="panel-header">
+                <div><h2>Code Changes</h2><p>Developer review surface before saving changes</p></div>
+                <form method="post" action="{% url 'generate_fix' bug.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm"><i class="bi bi-magic"></i> Generate Fix</button></form>
+            </div>
+            {% if bug.code_fix %}
+            <p>{{ bug.code_fix.explanation }}</p>
+            <h3>Changed Files</h3>
+            <pre>{{ bug.code_fix.changed_files }}</pre>
+            <h3>Code Diff</h3>
+            <pre>{{ bug.code_fix.diff }}</pre>
+            <div class="button-row">
+                <form method="post" action="{% url 'review_fix' bug.pk 'approve' %}">{% csrf_token %}<button class="btn btn-success btn-sm"><i class="bi bi-check-lg"></i> Approve</button></form>
+                <form method="post" action="{% url 'review_fix' bug.pk 'reject' %}">{% csrf_token %}<button class="btn btn-outline-danger btn-sm"><i class="bi bi-x-lg"></i> Reject</button></form>
+            </div>
+            {% else %}
+            <p class="empty-state mb-0">Generate a fix after analysis.</p>
+            {% endif %}
+        </article>
+
+        <article class="panel flow-panel">
+            <div class="step-label">Step 3</div>
+            <div class="panel-header">
+                <div><h2>Pull Request</h2><p>Branch, PR URL, and merge status</p></div>
+                <form method="post" action="{% url 'create_pull_request' bug.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm"><i class="bi bi-git"></i> Create Pull Request</button></form>
+            </div>
+            {% if bug.pull_request %}
+            <div class="definition-grid">
+                <span>Branch</span><strong><code>{{ bug.pull_request.branch_name }}</code></strong>
+                <span>PR URL</span><strong>{% if bug.pull_request.pr_url %}<a href="{{ bug.pull_request.pr_url }}">{{ bug.pull_request.pr_url }}</a>{% else %}Repository URL missing{% endif %}</strong>
+                <span>Status</span><strong>{% if bug.pull_request.merged %}Merged{% else %}Open{% endif %}</strong>
+            </div>
+            <form class="mt-3" method="post" action="{% url 'merge_pull_request' bug.pk %}">{% csrf_token %}<button class="btn btn-success btn-sm"><i class="bi bi-check2-all"></i> Merge Pull Request</button></form>
+            {% else %}
+            <p class="empty-state mb-0">Create a PR after developer approval.</p>
+            {% endif %}
+        </article>
+    </section>
+</main>
+{% endblock %}

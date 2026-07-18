@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<main class="auth-page auth-page-wide">
+    <section class="auth-brand-panel">
+        <a class="brand-mark auth-brand" href="{% url 'login' %}">
+            <span class="brand-icon"><i class="bi bi-stars"></i></span>
+            <span>
+                <strong>AI Bug Fix Assistant</strong>
+                <small>Repository triage workspace</small>
+            </span>
+        </a>
+        <div class="auth-copy">
+            <p class="eyebrow">Team Onboarding</p>
+            <h1>Create a role-based workspace account for the MVP flow.</h1>
+            <p>Admins connect repositories, BAs manage requirements, QA reports defects, and developers review AI-generated fixes before PRs move forward.</p>
+        </div>
+        <div class="auth-timeline">
+            <span>Admin</span>
+            <span>BA</span>
+            <span>QA</span>
+            <span>Developer</span>
+        </div>
+    </section>
+
+    <section class="auth-form-panel">
+        <div class="auth-card register-card">
+            <div class="auth-card-header">
+                <span class="summary-icon green"><i class="bi bi-person-plus"></i></span>
+                <div>
+                    <h2>Create account</h2>
+                    <p>Add your profile details and choose your workspace role.</p>
+                </div>
+            </div>
+            <form method="POST" class="auth-form register-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-primary w-100 auth-submit">Register</button>
+            </form>
+            <div class="auth-switch">
+                Already have an account? <a href="{% url 'login' %}">Login</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

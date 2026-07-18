@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<main class="container-fluid app-shell py-4">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Operations Console</p>
+            <h1>Dashboard</h1>
+            <p class="page-subtitle">{{ request.user.first_name }} &middot; {{ profile.get_role_display }}</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'project_create' %}">
+            <i class="bi bi-plus-lg"></i> Create Project
+        </a>
+    </section>
+
+    <section class="summary-grid">
+        <div class="summary-tile">
+            <span class="summary-icon blue"><i class="bi bi-folder2"></i></span>
+            <div>
+                <strong>{{ projects.count }}</strong>
+                <span>Projects</span>
+            </div>
+        </div>
+        <div class="summary-tile">
+            <span class="summary-icon amber"><i class="bi bi-bug"></i></span>
+            <div>
+                <strong>{{ open_bugs|length }}</strong>
+                <span>Open bugs</span>
+            </div>
+        </div>
+        <div class="summary-tile">
+            <span class="summary-icon green"><i class="bi bi-git"></i></span>
+            <div>
+                <strong>{{ recent_bugs|length }}</strong>
+                <span>Recent updates</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="workspace-grid">
+        <section class="panel panel-large">
+            <div class="panel-header">
+                <div>
+                    <h2>Projects</h2>
+                    <p>Connected workspaces and repositories</p>
+                </div>
+                <a href="{% url 'projects' %}" class="btn btn-outline-secondary btn-sm">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle app-table">
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Branch</th>
+                            <th>Repository</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for project in projects %}
+                        <tr>
+                            <td>
+                                <strong>{{ project.name }}</strong>
+                                <span class="d-block text-muted small">{{ project.description|default:'No description' }}</span>
+                            </td>
+                            <td><span class="code-chip">{{ project.default_branch }}</span></td>
+                            <td class="text-truncate table-url">{{ project.repository_url|default:'Not connected' }}</td>
+                            <td class="text-end"><a class="btn btn-light btn-sm" href="{% url 'project_detail' project.pk %}">Open</a></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="empty-state">Create your first project to start the AI bug-fix flow.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Open Bugs</h2>
+                    <p>Items waiting for analysis or review</p>
+                </div>
+            </div>
+            <div class="stack-list">
+                {% for bug in open_bugs %}
+                <a class="stack-item" href="{% url 'bug_detail' bug.pk %}">
+                    <span class="severity-dot severity-{{ bug.severity|lower }}"></span>
+                    <span>
+                        <strong>{{ bug.title }}</strong>
+                        <small>{{ bug.project.name }} &middot; {{ bug.get_status_display }}</small>
+                    </span>
+                </a>
+                {% empty %}
+                <p class="empty-state mb-0">No open bugs.</p>
+                {% endfor %}
+            </div>
+        </aside>
+    </div>
+
+    <section class="panel mt-3">
+        <div class="panel-header">
+            <div>
+                <h2>Recent Activity</h2>
+                <p>Latest bug workflow movement</p>
+            </div>
+        </div>
+        <div class="activity-row">
+            {% for bug in recent_bugs %}
+            <a class="activity-item" href="{% url 'bug_detail' bug.pk %}">
+                <span class="status-chip">{{ bug.get_status_display }}</span>
+                <strong>{{ bug.title }}</strong>
+                <small>{{ bug.project.name }}</small>
+            </a>
+            {% empty %}
+            <p class="empty-state mb-0">Activity will appear here.</p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}

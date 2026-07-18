@@ -1,0 +1,60 @@
+[18/Jul/2026 19:13:15] "POST /login/ HTTP/1.1" 302 0
+[18/Jul/2026 19:13:16] "GET /dashboard/ HTTP/1.1" 200 4567
+[18/Jul/2026 19:13:16] "GET /static/css/style.css HTTP/1.1" 304 0
+[18/Jul/2026 19:13:30] "GET /login/ HTTP/1.1" 200 3343
+[18/Jul/2026 19:13:30,750] - Broken pipe from ('127.0.0.1', 58039)
+Not Found: /api/dashboard/
+[18/Jul/2026 19:37:34] "OPTIONS /api/dashboard/ HTTP/1.1" 404 8791
+Not Found: /api/auth/login/
+[18/Jul/2026 19:43:26] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:43:33] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:43:35] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:43:36] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:43:56] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:47:14] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:47:15] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:47:21] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:15] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:21] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:21] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:22] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:22] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:22] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:22] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:22] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:22] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:23] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:23] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:23] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:23] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:23] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:24] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:24] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:48:24] "OPTIONS /api/auth/login/ HTTP/1.1" 404 8794
+Not Found: /api/auth/login/
+[18/Jul/2026 19:52:42] "POST /api/auth/login/ HTTP/1.1" 404 8791
+[18/Jul/2026 19:52:43,247] - Broken pipe from ('127.0.0.1', 53009)

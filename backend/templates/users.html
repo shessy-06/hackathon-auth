@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Users{% endblock %}
+
+{% block content %}
+<main class="container-fluid app-shell py-4">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">Admin Console</p>
+            <h1>Users and Roles</h1>
+            <p class="page-subtitle">Only Admin users can add users or assign application roles.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'user_create' %}"><i class="bi bi-person-plus"></i> Add User</a>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2>Workspace Members</h2>
+                <p>Role assignments control access to the MVP workflow.</p>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle app-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profile in profiles %}
+                    <tr>
+                        <td><strong>{{ profile.user.first_name|default:'Unnamed user' }}</strong></td>
+                        <td>{{ profile.user.email }}</td>
+                        <td>{{ profile.phone }}</td>
+                        <td><span class="status-chip">{{ profile.get_role_display }}</span></td>
+                        <td class="text-end">
+                            <a class="btn btn-light btn-sm" href="{% url 'user_edit' profile.pk %}">
+                                <i class="bi bi-pencil"></i> Edit Role
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="empty-state">No users found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+{% endblock %}
